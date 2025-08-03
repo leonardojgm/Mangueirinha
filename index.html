@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Jogo Mangueirinha - Ajude os cachorros a pegarem o jato de água da mangueira!"
+    />
+    <meta name="keywords" content="jogo, cachorro, mangueira, água, diversão" />
+    <title>Guerra de Mangueira</title>
+    <link rel="icon" type="image/x-icon" href="imgs/favicon.ico" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="game-container">
+      <!-- Tela de Início -->
+      <div id="start-screen" class="screen active">
+        <div class="start-content">
+          <div class="start-left">
+            <div class="logo-container">
+              <img src="imgs/logo.png" alt="Mangueirinha" class="game-logo" />
+            </div>
+
+            <div class="game-description">
+              <p>Ajude os cachorros a pegarem o jato de água da mangueira!</p>
+              <p>Quanto mais água eles "pegarem", maior será a pontuação!</p>
+            </div>
+          </div>
+
+          <div class="start-right">
+            <div class="controls-info">
+              <h3>Como Jogar:</h3>
+              <div class="controls-grid">
+                <div class="control-item">
+                  <span class="key">←</span>
+                  <span class="description">Mover Esquerda</span>
+                </div>
+                <div class="control-item">
+                  <span class="key">→</span>
+                  <span class="description">Mover Direita</span>
+                </div>
+                <div class="control-item">
+                  <span class="key">↑</span>
+                  <span class="description">Pular</span>
+                </div>
+                <div class="control-item">
+                  <span class="key">ESPAÇO</span>
+                  <span class="description">Abrir Boca</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-buttons">
+              <button id="start-game" class="btn btn-primary">
+                <span class="btn-icon">🐕</span>
+                Iniciar Jogo
+              </button>
+              <button id="settings" class="btn btn-secondary">
+                <span class="btn-icon">⚙️</span>
+                Configurações
+              </button>
+              <button id="high-scores" class="btn btn-secondary">
+                <span class="btn-icon">🏆</span>
+                Melhores Pontuações
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer">
+          <p>
+            Desenvolvido com ❤️ por Leonardo Maia para diversão de toda sua
+            família
+          </p>
+        </div>
+      </div>
+
+      <!-- Tela de Configurações -->
+      <div id="settings-screen" class="screen">
+        <h2>Configurações</h2>
+
+        <div class="settings-group">
+          <label for="difficulty">Dificuldade:</label>
+          <select id="difficulty" class="setting-input">
+            <option value="easy">Fácil</option>
+            <option value="medium" selected>Médio</option>
+            <option value="hard">Difícil</option>
+          </select>
+        </div>
+
+        <div class="settings-group">
+          <label for="sound-volume">Volume do Som:</label>
+          <input
+            type="range"
+            id="sound-volume"
+            min="0"
+            max="100"
+            value="80"
+            class="setting-input"
+          />
+          <span id="volume-value">80%</span>
+        </div>
+
+        <div class="settings-group">
+          <label for="music-volume">Volume da Música:</label>
+          <input
+            type="range"
+            id="music-volume"
+            min="0"
+            max="100"
+            value="60"
+            class="setting-input"
+          />
+          <span id="music-value">60%</span>
+        </div>
+
+        <div class="settings-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="fullscreen" class="setting-input" />
+            <span class="checkmark"></span>
+            Modo Tela Cheia
+          </label>
+        </div>
+
+        <div class="settings-buttons">
+          <button id="save-settings" class="btn btn-primary">Salvar</button>
+          <button id="back-to-menu" class="btn btn-secondary">Voltar</button>
+        </div>
+      </div>
+
+      <!-- Tela de Melhores Pontuações -->
+      <div id="high-scores-screen" class="screen">
+        <h2>Melhores Pontuações</h2>
+
+        <div class="scores-container">
+          <div class="score-list" id="score-list">
+            <!-- Pontuações serão carregadas dinamicamente -->
+          </div>
+        </div>
+
+        <button id="back-to-menu-scores" class="btn btn-secondary">
+          Voltar ao Menu
+        </button>
+      </div>
+
+      <!-- Tela do Jogo -->
+      <div id="game-screen" class="screen">
+        <div class="game-header">
+          <div class="game-info">
+            <div class="score-display">
+              <span class="score-label">Pontuação:</span>
+              <span id="current-score">0</span>
+            </div>
+            <div class="time-display">
+              <span class="time-label">Tempo:</span>
+              <span id="game-time">00:00</span>
+            </div>
+            <div class="lives-display">
+              <span class="lives-label">Vidas:</span>
+              <span id="lives">❤️❤️❤️</span>
+            </div>
+          </div>
+          <div class="game-controls">
+            <button id="pause-game" class="btn btn-small">⏸️ Pausar</button>
+            <button id="restart-game" class="btn btn-small">
+              🔄 Reiniciar
+            </button>
+            <button id="exit-game" class="btn btn-small">🏠 Sair</button>
+          </div>
+        </div>
+
+        <canvas id="game-canvas" width="800" height="600"></canvas>
+
+        <!-- Controles Mobile -->
+        <div class="mobile-controls">
+          <div class="control-left">
+            <div class="control-row">
+              <button class="mobile-btn left" id="mobile-left">←</button>
+              <button class="mobile-btn right" id="mobile-right">→</button>
+            </div>
+            <div class="control-row">
+              <button class="mobile-btn up" id="mobile-up">↑</button>
+            </div>
+          </div>
+          <div class="control-right">
+            <button class="mobile-btn action" id="mobile-action">👄</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tela de Game Over -->
+      <div id="game-over-screen" class="screen">
+        <h2>Fim de Jogo!</h2>
+
+        <div class="final-score">
+          <p>Sua pontuação final:</p>
+          <div class="score-number" id="final-score">0</div>
+        </div>
+
+        <div class="game-over-buttons">
+          <button id="play-again" class="btn btn-primary">
+            Jogar Novamente
+          </button>
+          <button id="back-to-menu-gameover" class="btn btn-secondary">
+            Menu Principal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
